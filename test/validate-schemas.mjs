@@ -1,0 +1,89 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, "..");
+
+async function readJson(relPath) {
+  const full = path.join(root, relPath);
+  const raw = await fs.readFile(full, "utf8");
+  return JSON.parse(raw);
+}
+
+function assert(cond, msg) {
+  if (!cond) {
+    throw new Error(`Schema validation failed: ${msg}`);
+  }
+}
+
+async function main() {
+  const actorJson = await readJson(".actor/actor.json");
+  const inputSchema = await readJson(".actor/input_schema.json");
+  const datasetSchema = await readJson(".actor/dataset_schema.json");
+  const pkg = await readJson("package.json");
+
+  // .actor/actor.json
+  assert(actorJson.actorSpecification === 1, "actor.json actorSpecification must be 1");
+  assert(actorJson.name === "vektor-github-repo-intel", "actor.json name mismatch");
+  assert(actorJson.input === "./input_schema.json", "actor.json input path mismatch");
+  assert(actorJson.storages?.dataset === "./dataset_schema.json", "actor.json dataset path mismatch");
+
+  // .actor/input_schema.json
+  assert(inputSchema.schemaVersion === 1, "input_schema.json schemaVersion must be 1");
+  assert(inputSchema.type === "object", "input_schema.json type must be object");
+  assert(inputSchema.properties?.repositories?.maxItems === 50, "repositories.maxItems must be 50");
+  assert(inputSchema.properties?.includeLatestRelease?.default === true, "includeLatestRelease default must be true");
+  assert(inputSchema.properties?.includeLanguages?.default === true, "includeLanguages default must be true");
+  assert(inputSchema.properties?.githubToken?.isSecret === true, "githubToken must have isSecret: true");
+
+  // .actor/dataset_schema.json
+  assert(datasetSchema.actorSpecification === 1, "dataset_schema.json actorSpecification must be 1");
+  const requiredFields = [
+    "fullName",
+    "htmlUrl",
+    "description",
+    "homepage",
+    "owner",
+    "ownerType",
+    "stars",
+    "forks",
+    "openIssues",
+    "watchers",
+    "primaryLanguage",
+    "languagesBreakdown",
+    "license",
+    "topics",
+    "defaultBranch",
+    "createdAt",
+    "updatedAt",
+    "pushedAt",
+    "daysSinceLastPush",
+    "isArchived",
+    "latestReleaseTag",
+    "latestReleaseDate",
+    "healthScore",
+    "extractedEmails",
+  ];
+  for (const field of requiredFields) {
+    assert(
+      datasetSchema.fields?.properties?.[field],
+      `dataset_schema.json missing property "${field}"`,
+    );
+  }
+
+  assert(datasetSchema.views?.overview?.display?.component === "table", "overview view must be table");
+  assert(datasetSchema.views?.ecosystem?.display?.component === "table", "ecosystem view must be table");
+
+  // package.json
+  assert(pkg.name === "vektor-github-repo-intel", "package.json name mismatch");
+  assert(pkg.dependencies?.apify, "package.json must depend on apify");
+  assert(pkg.scripts?.start, "package.json must define start script");
+
+  console.log("PASS: .actor/actor.json, input_schema.json, dataset_schema.json, and package.json validated.");
+}
+
+main().catch((err) => {
+  console.error(err.message);
+  process.exit(1);
+});

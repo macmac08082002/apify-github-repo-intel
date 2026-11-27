@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "vektor-github-repo-intel",
+  "title": "GitHub Repository & Ecosystem Intelligence Extractor",
+  "description": "Ultra-fast, 100% browserless GitHub Repository & Ecosystem Intelligence Extractor powered by native Node.js 20 fetch. Extracts real-time stars, forks, watchers, language breakdowns, latest releases, topics, transparent 0-100 health scores, and maintainer emails from GitHub Public API & READMEs for VC sourcing, dev-tools GTM, and tech recruiting.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

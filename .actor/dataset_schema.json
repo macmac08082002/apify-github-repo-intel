@@ -1,0 +1,215 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "fullName": {
+        "type": "string",
+        "description": "Canonical GitHub repository slug (`owner/repo`)."
+      },
+      "htmlUrl": {
+        "type": "string",
+        "description": "Public GitHub repository web URL."
+      },
+      "description": {
+        "type": ["string", "null"],
+        "description": "Repository tagline/description from GitHub metadata."
+      },
+      "homepage": {
+        "type": ["string", "null"],
+        "description": "Project homepage or documentation URL if configured."
+      },
+      "owner": {
+        "type": "string",
+        "description": "GitHub owner login (user or organization)."
+      },
+      "ownerType": {
+        "type": ["string", "null"],
+        "description": "Owner account type (`User` or `Organization`)."
+      },
+      "stars": {
+        "type": "integer",
+        "description": "Live GitHub stargazer count."
+      },
+      "forks": {
+        "type": "integer",
+        "description": "Live GitHub fork count."
+      },
+      "openIssues": {
+        "type": "integer",
+        "description": "Live count of open issues (and open pull requests per GitHub API)."
+      },
+      "watchers": {
+        "type": "integer",
+        "description": "Live count of repository subscribers/watchers."
+      },
+      "primaryLanguage": {
+        "type": ["string", "null"],
+        "description": "Primary programming language detected by GitHub."
+      },
+      "languagesBreakdown": {
+        "type": "object",
+        "description": "Programming language distribution percentages (0-100%) mapped by language name."
+      },
+      "license": {
+        "type": ["string", "null"],
+        "description": "SPDX license identifier or license name (e.g., MIT, Apache-2.0)."
+      },
+      "topics": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Repository topics/tags listed on GitHub."
+      },
+      "defaultBranch": {
+        "type": ["string", "null"],
+        "description": "Default Git branch name (e.g., main, master)."
+      },
+      "createdAt": {
+        "type": ["string", "null"],
+        "description": "ISO-8601 UTC timestamp when the repository was created."
+      },
+      "updatedAt": {
+        "type": ["string", "null"],
+        "description": "ISO-8601 UTC timestamp when repository metadata was last updated."
+      },
+      "pushedAt": {
+        "type": ["string", "null"],
+        "description": "ISO-8601 UTC timestamp of the most recent Git push."
+      },
+      "daysSinceLastPush": {
+        "type": ["integer", "null"],
+        "description": "Elapsed integer days since the last Git push."
+      },
+      "isArchived": {
+        "type": "boolean",
+        "description": "Whether the repository is archived and read-only."
+      },
+      "latestReleaseTag": {
+        "type": ["string", "null"],
+        "description": "Tag name of the latest published GitHub release, if available."
+      },
+      "latestReleaseDate": {
+        "type": ["string", "null"],
+        "description": "ISO-8601 UTC publication timestamp of the latest release, if available."
+      },
+      "healthScore": {
+        "type": "integer",
+        "description": "Transparent 0-100 repository health score derived from push recency, non-archived status, license, docs/homepage/README, and release/community signals."
+      },
+      "extractedEmails": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Deduplicated, spam/asset-filtered contact emails discovered in repository description, README, or homepage."
+      },
+      "httpStatus": {
+        "type": ["integer", "null"],
+        "description": "HTTP status code returned by the GitHub repository API endpoint."
+      },
+      "responseTimeMs": {
+        "type": "integer",
+        "description": "Total extraction duration for this repository in milliseconds."
+      },
+      "error": {
+        "type": ["string", "null"],
+        "description": "Error message if the repository could not be retrieved."
+      },
+      "extractedAt": {
+        "type": "string",
+        "description": "ISO-8601 UTC timestamp when extraction completed."
+      }
+    },
+    "required": [
+      "fullName",
+      "htmlUrl",
+      "description",
+      "homepage",
+      "owner",
+      "ownerType",
+      "stars",
+      "forks",
+      "openIssues",
+      "watchers",
+      "primaryLanguage",
+      "languagesBreakdown",
+      "license",
+      "topics",
+      "defaultBranch",
+      "createdAt",
+      "updatedAt",
+      "pushedAt",
+      "daysSinceLastPush",
+      "isArchived",
+      "latestReleaseTag",
+      "latestReleaseDate",
+      "healthScore",
+      "extractedEmails",
+      "extractedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "GitHub Repository Intelligence Overview",
+      "transformation": {
+        "fields": [
+          "fullName",
+          "htmlUrl",
+          "ownerType",
+          "stars",
+          "forks",
+          "openIssues",
+          "primaryLanguage",
+          "license",
+          "daysSinceLastPush",
+          "latestReleaseTag",
+          "healthScore",
+          "isArchived"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "fullName": { "label": "Repository", "format": "text" },
+          "htmlUrl": { "label": "GitHub URL", "format": "link" },
+          "ownerType": { "label": "Owner Type", "format": "text" },
+          "stars": { "label": "Stars", "format": "number" },
+          "forks": { "label": "Forks", "format": "number" },
+          "openIssues": { "label": "Open Issues", "format": "number" },
+          "primaryLanguage": { "label": "Language", "format": "text" },
+          "license": { "label": "License", "format": "text" },
+          "daysSinceLastPush": { "label": "Days Since Push", "format": "number" },
+          "latestReleaseTag": { "label": "Latest Release", "format": "text" },
+          "healthScore": { "label": "Health Score", "format": "number" },
+          "isArchived": { "label": "Archived", "format": "boolean" }
+        }
+      }
+    },
+    "ecosystem": {
+      "title": "Ecosystem, Topics, Languages & Contacts",
+      "transformation": {
+        "fields": [
+          "fullName",
+          "homepage",
+          "languagesBreakdown",
+          "topics",
+          "extractedEmails",
+          "latestReleaseDate",
+          "pushedAt",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "fullName": { "label": "Repository", "format": "text" },
+          "homepage": { "label": "Homepage", "format": "link" },
+          "languagesBreakdown": { "label": "Languages (%)", "format": "object" },
+          "topics": { "label": "Topics", "format": "array" },
+          "extractedEmails": { "label": "Extracted Emails", "format": "array" },
+          "latestReleaseDate": { "label": "Release Date", "format": "date" },
+          "pushedAt": { "label": "Last Push", "format": "date" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}

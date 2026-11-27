@@ -1,0 +1,64 @@
+{
+  "title": "GitHub Repository & Ecosystem Intelligence Extractor Input",
+  "description": "Provide up to 50 GitHub repositories (owner/repo slugs or full GitHub URLs) to extract live telemetry, language breakdowns, latest releases, health scores (0-100), and verified contact emails without headless browser overhead.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "repositories": {
+      "title": "GitHub Repositories (max 50)",
+      "type": "array",
+      "description": "List of GitHub repositories as `owner/repo` slugs or full GitHub URLs (up to 50 repositories per run). Example: `honojs/hono` or `https://github.com/apify/crawlee`.",
+      "editor": "stringList",
+      "maxItems": 50,
+      "prefill": [
+        "macmac08082002/vektorscan-mcp",
+        "honojs/hono",
+        "apify/crawlee"
+      ],
+      "default": []
+    },
+    "includeLatestRelease": {
+      "title": "Include Latest Release",
+      "type": "boolean",
+      "description": "When enabled (default), queries GitHub Releases API for each repository's latest published release tag and date.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeLanguages": {
+      "title": "Include Language Breakdown",
+      "type": "boolean",
+      "description": "When enabled (default), queries GitHub Languages API to compute percentage breakdown across all programming languages in the repository.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "githubToken": {
+      "title": "GitHub Personal Access Token (Optional)",
+      "type": "string",
+      "description": "Optional GitHub PAT to increase GitHub REST API rate limits from 60 req/hour (unauthenticated) up to 5,000 req/hour. Stored and transmitted as a secret.",
+      "editor": "textfield",
+      "isSecret": true,
+      "default": ""
+    },
+    "timeoutMs": {
+      "title": "HTTP Request Timeout (ms)",
+      "type": "integer",
+      "description": "Maximum milliseconds to wait per HTTP request before timing out (1000-60000 ms, default 15000).",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 60000,
+      "default": 15000
+    },
+    "concurrency": {
+      "title": "Max Concurrent Repositories",
+      "type": "integer",
+      "description": "Number of GitHub repositories analyzed concurrently (1-10, default 3).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3
+    }
+  },
+  "required": [
+    "repositories"
+  ]
+}

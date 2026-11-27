@@ -1,0 +1,33 @@
+{
+  "name": "vektor-github-repo-intel",
+  "version": "0.1.0",
+  "description": "Ultra-fast browserless Apify Actor for GitHub repository and ecosystem intelligence: stars, forks, language breakdown, latest release, transparent health score, and maintainer email extraction via native Node.js 20 fetch.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/run-live-test.mjs",
+    "test:live": "node test/run-live-test.mjs",
+    "validate:schemas": "node test/validate-schemas.mjs"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "github",
+    "github-scraper",
+    "developer-intelligence",
+    "open-source",
+    "vc-sourcing",
+    "tech-recruiting",
+    "repository-analytics",
+    "pay-per-event"
+  ],
+  "author": "VektorZero Labs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}
