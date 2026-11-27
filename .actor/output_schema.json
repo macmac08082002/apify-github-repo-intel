@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "GitHub Repository & Ecosystem Intelligence Output",
+  "description": "Extracted GitHub repository stars, forks, language breakdown, latest release, transparent health score, and maintainer contact dataset items plus the JSON run summary stored in the default key-value store.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "GitHub Repository Intelligence Dataset",
+      "description": "Structured per-repository metrics (stars, forks, open issues, language percentages, license, release metadata, 0-100 health score, and extracted emails) with Overview and Ecosystem table views.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "description": "Aggregated run summary including total repositories analyzed, success/failure counts, total stars, average health score, and extracted maintainer emails.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
